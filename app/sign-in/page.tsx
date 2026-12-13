@@ -23,6 +23,8 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Separator } from "@/components/ui/separator"
+import { authClient, signIn } from "@/lib/auth-client"
+import { useRouter } from "next/navigation"
 
 function GoogleIcon(props: React.ComponentProps<"svg">) {
   return (
@@ -48,6 +50,7 @@ function GoogleIcon(props: React.ComponentProps<"svg">) {
 }
 
 export default function SignInPage() {
+  const router = useRouter();
   const [showPassword, setShowPassword] = React.useState(false)
   const [isSubmitting, setIsSubmitting] = React.useState(false)
   const [error, setError] = React.useState<string | null>(null)
@@ -70,16 +73,23 @@ export default function SignInPage() {
     setIsSubmitting(true)
     try {
       // TODO: implement credential login here.
-      // const { error } = await signIn.email({ email, password })
-      // if (error) throw new Error(error.message)
-      //
-      // Then read the role and redirect accordingly:
+      const { data, error } = await authClient.signIn.email({
+        email: email.trim().toLowerCase() as string, // required, The email address of the user.
+        password:password.trim(), // required, The password of the user. It should be at least 8 characters long and max 128 by default.
+        rememberMe: true, // If false, the user will be signed out when the browser is closed. (optional) (default: true)
+        callbackURL: "/", // An optional URL to redirect to after the user signs in. (optional)
+      });
+      
+      if(error){
+        return error.message
+      }
       // const { data: session } = await authClient.getSession()
       // const role = session?.user?.role
       // router.push(role === "admin" ? "/admin" : role === "vendor" ? "/dashboard" : "/dashboard")
-      // router.refresh()
-      void email
-      void password
+      router.push("/")
+      router.refresh()
+
+     
     } catch (err) {
       setError(
         err instanceof Error ? err.message : "Something went wrong. Try again."

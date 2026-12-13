@@ -115,7 +115,7 @@ export default function SignUpPage() {
       } else if (typeof values.image === "string") {
         imageUrl = values.image
       }
-      console.log("imgUrl:",imageUrl)
+   
 
       const { data, error } = await authClient.signUp.email({
         name: values.name as string, // required, The name of the user.
@@ -124,11 +124,10 @@ export default function SignUpPage() {
         image:imageUrl as string,
         callbackURL: "/", // An optional URL to redirect to after the user signs up.
       })
-      if (error) {
-        console.log("submitted error", error)
-        return
+      if (error) {        
+        return error.message
       }
-      console.log("submitted data:", data)
+     
       router.push("/")
       router.refresh()
     } catch (error) {

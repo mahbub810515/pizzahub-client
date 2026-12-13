@@ -20,6 +20,7 @@ import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
@@ -250,17 +251,19 @@ export function Navbar() {
                   </div>
                 </div>
                 <DropdownMenuSeparator />
-                <DropdownMenuLabel className="capitalize">
-                  {role} account
-                </DropdownMenuLabel>
-                <DropdownMenuItem render={<Link href="/dashboard" />}>
-                  <LayoutDashboard />
-                  Dashboard
-                </DropdownMenuItem>
-                <DropdownMenuItem render={<Link href="/profile/settings" />}>
-                  <Settings />
-                  Profile Settings
-                </DropdownMenuItem>
+                <DropdownMenuGroup>
+                  <DropdownMenuLabel className="capitalize">
+                    {role} account
+                  </DropdownMenuLabel>
+                  <DropdownMenuItem render={<Link href="/dashboard" />}>
+                    <LayoutDashboard />
+                    Dashboard
+                  </DropdownMenuItem>
+                  <DropdownMenuItem render={<Link href="/profile/settings" />}>
+                    <Settings />
+                    Profile Settings
+                  </DropdownMenuItem>
+                </DropdownMenuGroup>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem
                   variant="destructive"
