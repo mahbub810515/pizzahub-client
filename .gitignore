@@ -12,6 +12,7 @@
 /coverage
 # file
 .env
+.env.local
 
 # next.js
 /.next/

@@ -28,6 +28,9 @@ import { Label } from "@/components/ui/label"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Separator } from "@/components/ui/separator"
 import { cn } from "@/lib/utils"
+import { authClient } from "@/lib/auth-client"
+import { useRouter } from "next/navigation"
+import { uploadToImgBB } from "@/lib/imgbb"
 
 type AccountRole = "customer" | "vendor"
 
@@ -70,6 +73,7 @@ const passwordRules = [
 ]
 
 export default function SignUpPage() {
+  const router = useRouter()
   const [role, setRole] = React.useState<AccountRole>("customer")
   const [showPassword, setShowPassword] = React.useState(false)
   const [password, setPassword] = React.useState("")
@@ -92,7 +96,7 @@ export default function SignUpPage() {
     if (fileInputRef.current) fileInputRef.current.value = ""
   }
 
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
 
     const formData = new FormData(event.currentTarget)
@@ -103,8 +107,33 @@ export default function SignUpPage() {
       role: formData.get("role"),
       image: formData.get("image"),
     }
+    try {
+      let imageUrl: string | undefined
 
-    void values
+      if (values.image instanceof File && values.image.size > 0) {
+        imageUrl = await uploadToImgBB(values.image)
+      } else if (typeof values.image === "string") {
+        imageUrl = values.image
+      }
+      console.log("imgUrl:",imageUrl)
+
+      const { data, error } = await authClient.signUp.email({
+        name: values.name as string, // required, The name of the user.
+        email: values.email as string, // required, The email address of the user.
+        password: values.password as string, // required, The password of the user. It should be at least 8 characters long and max 128 by default.
+        image:imageUrl as string,
+        callbackURL: "/", // An optional URL to redirect to after the user signs up.
+      })
+      if (error) {
+        console.log("submitted error", error)
+        return
+      }
+      console.log("submitted data:", data)
+      router.push("/")
+      router.refresh()
+    } catch (error) {
+      console.error(error)
+    }
   }
 
   return (
