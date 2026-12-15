@@ -31,6 +31,7 @@ import { cn } from "@/lib/utils"
 import { authClient } from "@/lib/auth-client"
 import { useRouter } from "next/navigation"
 import { uploadToImgBB } from "@/lib/imgbb"
+import { toast } from "@/components/ui/toast"
 
 type AccountRole = "customer" | "vendor"
 
@@ -115,20 +116,24 @@ export default function SignUpPage() {
       } else if (typeof values.image === "string") {
         imageUrl = values.image
       }
-   
+
 
       const { data, error } = await authClient.signUp.email({
         name: values.name as string, // required, The name of the user.
         email: values.email as string, // required, The email address of the user.
         password: values.password as string, // required, The password of the user. It should be at least 8 characters long and max 128 by default.
-        image:imageUrl as string,
-        role:values.role as string,
+        image: imageUrl as string,
+        role: values.role as string,
         callbackURL: "/", // An optional URL to redirect to after the user signs up.
       })
-      if (error) {        
+      if (error) {
         return error.message
       }
-     
+      toast.add({
+        type: "success",
+        title: "Sign Up",
+        description: "sin-Up successfully"
+      })
       router.push("/")
       router.refresh()
     } catch (error) {

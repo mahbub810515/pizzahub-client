@@ -25,6 +25,7 @@ import { Label } from "@/components/ui/label"
 import { Separator } from "@/components/ui/separator"
 import { authClient, signIn } from "@/lib/auth-client"
 import { useRouter } from "next/navigation"
+import { toast } from "@/components/ui/toast"
 
 function GoogleIcon(props: React.ComponentProps<"svg">) {
   return (
@@ -86,6 +87,11 @@ export default function SignInPage() {
       // const { data: session } = await authClient.getSession()
       // const role = session?.user?.role
       // router.push(role === "admin" ? "/admin" : role === "vendor" ? "/dashboard" : "/dashboard")
+      toast.add({
+        type:"success",
+        title:"Sign in",
+        description:"sin-in successfully"
+      })
       router.push("/")
       router.refresh()
 
