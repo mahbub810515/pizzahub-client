@@ -122,6 +122,7 @@ export default function SignUpPage() {
         email: values.email as string, // required, The email address of the user.
         password: values.password as string, // required, The password of the user. It should be at least 8 characters long and max 128 by default.
         image:imageUrl as string,
+        role:values.role as string,
         callbackURL: "/", // An optional URL to redirect to after the user signs up.
       })
       if (error) {        

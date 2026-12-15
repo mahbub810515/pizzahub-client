@@ -36,7 +36,7 @@ import {
 import { authClient, useSession } from "@/lib/auth-client"
 import { cn } from "@/lib/utils"
 
-type Role = "customer" | "staff" | "admin"
+type Role = "customer" | "vendor" | "admin"
 
 type NavLink = {
   href: string
@@ -51,7 +51,7 @@ const publicLinks: NavLink[] = [
 
 const roleLinks: Record<Role, NavLink[]> = {
   customer: [{ href: "/orders", label: "My Orders", icon: <ClipboardList /> }],
-  staff: [
+  vendor: [
     { href: "/dashboard", label: "Dashboard", icon: <LayoutDashboard /> },
     {
       href: "/dashboard/orders",
@@ -71,7 +71,7 @@ const roleLinks: Record<Role, NavLink[]> = {
 }
 
 function resolveRole(role: string | null | undefined): Role {
-  return role === "admin" || role === "staff" ? role : "customer"
+  return role === "admin" || role === "vendor" ? role : "customer"
 }
 
 function getInitials(name: string | null | undefined) {
@@ -173,7 +173,7 @@ export function Navbar() {
       }
     | undefined
 
-  const role = resolveRole(user?.role)
+  const role = resolveRole(session?.user?.role)  
   const links = user ? [...publicLinks, ...roleLinks[role]] : publicLinks
 
   async function handleSignOut() {
@@ -255,7 +255,7 @@ export function Navbar() {
                   <DropdownMenuLabel className="capitalize">
                     {role} account
                   </DropdownMenuLabel>
-                  <DropdownMenuItem render={<Link href="/dashboard" />}>
+                  <DropdownMenuItem render={<Link href={`dashboard/${role}`} />}>
                     <LayoutDashboard />
                     Dashboard
                   </DropdownMenuItem>
