@@ -8,6 +8,7 @@ import {
   CheckCircle2,
   ClipboardList,
   Clock,
+  Crown,
   Pizza,
   PlusCircle,
   RefreshCw,
@@ -376,15 +377,32 @@ function VendorOverview() {
                 </div>
               </div>
 
-              <Button
-                nativeButton={false}
-                render={<Link href="/dashboard/vendor/add-menu-item" />}
-                variant="outline"
-                className="w-full justify-between border-orange-500/30 hover:border-orange-500/60 hover:bg-orange-500/5"
-              >
-                Add a new dish
-                <ArrowRight className="size-4" />
-              </Button>
+              <div className="flex flex-col gap-2">
+                {!isPremium ? (
+                  <Button
+                    nativeButton={false}
+                    render={
+                      <Link href="/dashboard/vendor/subscription" />
+                    }
+                    className="w-full justify-between gap-2 bg-gradient-to-r from-orange-500 to-rose-500 text-white shadow-md shadow-orange-500/25 transition-all hover:from-orange-500/90 hover:to-rose-500/90 hover:shadow-lg"
+                  >
+                    <span className="flex items-center gap-2">
+                      <Crown className="size-4" />
+                      Upgrade to Premium
+                    </span>
+                    <ArrowRight className="size-4" />
+                  </Button>
+                ) : null}
+                <Button
+                  nativeButton={false}
+                  render={<Link href="/dashboard/vendor/add-menu-item" />}
+                  variant="outline"
+                  className="w-full justify-between border-orange-500/30 hover:border-orange-500/60 hover:bg-orange-500/5"
+                >
+                  Add a new dish
+                  <ArrowRight className="size-4" />
+                </Button>
+              </div>
             </div>
           </div>
         </>

@@ -20,6 +20,7 @@ import {
   BookOpen,
   ClipboardList,
   CreditCard,
+  Crown,
 } from "lucide-react"
 import Link from "next/link"
 
@@ -57,6 +58,11 @@ export const dashboardMenuItem = {
       name: "Customer Orders",
       link: "/dashboard/vendor/customer-orders",
       icon: ClipboardList,
+    },
+    {
+      name: "Subscription",
+      link: "/dashboard/vendor/subscription",
+      icon: Crown,
     },
   ],
 
