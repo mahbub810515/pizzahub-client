@@ -14,7 +14,6 @@ import { useSession } from "@/lib/auth-client"
 import {
   LayoutDashboard,
   FileText,
-  Bookmark,
   PlusCircle,
   GraduationCap,
   Users,
@@ -33,9 +32,9 @@ export const dashboardMenuItem = {
     },
     {
       name: "My Orders",
-      link: "/dashboard/student/my-orders",
+      link: "/dashboard/customer/my-orders",
       icon: FileText,
-    },    
+    },
   ],
 
   vendor: [
