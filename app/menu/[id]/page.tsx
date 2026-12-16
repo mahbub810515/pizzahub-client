@@ -23,6 +23,8 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { useSession } from "@/lib/auth-client"
 import { cn } from "@/lib/utils"
+import { OrderType } from "@/types/orderType"
+import { toast } from "@/components/ui/toast"
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000"
 
@@ -169,6 +171,8 @@ function MenuGallery({ images, name }: { images: string[]; name: string }) {
 }
 
 function OrderForm({ item }: { item: MenuItem }) {
+  const router = useRouter();
+  const { data: session } = useSession()
   const [isSubmitting, setIsSubmitting] = React.useState(false)
   const [error, setError] = React.useState<string | null>(null)
   const [success, setSuccess] = React.useState<string | null>(null)
@@ -185,6 +189,8 @@ function OrderForm({ item }: { item: MenuItem }) {
     const deliveryDate = String(formData.get("deliveryDate") ?? "")
     const deliveryAddress = String(formData.get("deliveryAddress") ?? "").trim()
     const message = String(formData.get("message") ?? "").trim()
+    const customerId = session?.user?.id
+    const vendorId = item.vendorId
 
     if (!deliveryDate || !deliveryAddress) {
       setError("Please choose a delivery date and enter your address.")
@@ -196,29 +202,47 @@ function OrderForm({ item }: { item: MenuItem }) {
       return
     }
 
+    if (!customerId) {
+      setError("Please sign in again to place your order.")
+      return
+    }
+
+    if (!vendorId) {
+      setError("This item is missing vendor information.")
+      return
+    }
+
+    const orderData: OrderType = {
+      itemId: item._id,
+      customerId,
+      vendorId,
+      deliveryDate,
+      deliveryAddress,
+      message,
+      status: "pending",
+      createdAt: new Date().toISOString(),
+    }
+
     setIsSubmitting(true)
     try {
-      const response = await fetch(`${API_URL}/orders`, {
+      const response = await fetch(`${API_URL}/order`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          itemId: item._id,
-          deliveryDate,
-          deliveryAddress,
-          message,
-        }),
+        body: JSON.stringify(orderData),
       })
-
       const result = await response.json().catch(() => null)
 
       if (!response.ok) {
         throw new Error(result?.message ?? "Could not place your order.")
       }
 
-      setSuccess(
-        "Order placed successfully. The vendor will review it shortly."
-      )
-      form.reset()
+      toast.add({
+        type:"success",
+        title:"order menu item",
+        description:"Order placed successfully. The vendor will review it shortly."
+      })      
+      router.push("/menu")    
+      router.refresh();
     } catch (err) {
       setError(
         err instanceof Error ? err.message : "Could not place your order."
