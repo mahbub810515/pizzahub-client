@@ -17,6 +17,28 @@ export const auth = betterAuth({
         defaultValue: "customer",
         input: true,
       },
+      businessName: {
+        type: "string",
+        required: false,
+        input: false,
+      },
+      subscriptionPlan: {
+        type: "string",
+        required: false,
+        defaultValue: "free",
+        input: false,
+      },
+      subscriptionExpiresAt: {
+        type: "date",
+        required: false,
+        input: false,
+      },
+      isBlocked: {
+        type: "boolean",
+        required: false,
+        defaultValue: false,
+        input: false,
+      },
     },
   },
   database: mongodbAdapter(db, {
